@@ -5,7 +5,7 @@ import { Banner } from "../molecules/Banner";
 import type { Profile } from "../store/authSlice";
 import type { Contest } from "../store/contestSlice";
 
-type View = "contests" | "contest-detail" | "leaderboard" | "profile";
+type View = "contests" | "contest-detail" | "leaderboard" | "profile" | "user-profile";
 
 interface AppLayoutProps {
   view: View;

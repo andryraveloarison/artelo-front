@@ -14,9 +14,10 @@ const TikTokIcon = () => (
 
 interface ProfileHeroProps {
   profile: Profile;
-  session: any;
-  onSuccess: (msg: string) => void;
-  onError: (msg: string) => void;
+  session?: any;
+  onSuccess?: (msg: string) => void;
+  onError?: (msg: string) => void;
+  readOnly?: boolean;
 }
 
 export const ProfileHero: React.FC<ProfileHeroProps> = ({
@@ -24,6 +25,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
   session,
   onSuccess,
   onError,
+  readOnly = false,
 }) => {
   const dispatch = useAppDispatch();
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -47,10 +49,10 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
         .eq("id", profile.id);
       if (error) throw new Error(error.message);
       dispatch(setProfile({ ...profile, tiktok: tiktok || null, facebook: facebook || null, instagram: instagram || null }));
-      onSuccess("Réseaux sociaux mis à jour !");
+      onSuccess?.("Réseaux sociaux mis à jour !");
       setEditingSocial(false);
     } catch (err: any) {
-      onError(err.message || "Erreur de mise à jour");
+      onError?.(err.message || "Erreur de mise à jour");
     } finally {
       setSocialSaving(false);
     }
@@ -68,7 +70,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
   const handleAvatarUpload = async () => {
     if (!avatarFile || !session) return;
     setAvatarUploading(true);
-    onError("");
+    onError?.("");
     try {
       const fileExt = avatarFile.name.split(".").pop();
       const fileName = `${session.user.id}/avatar.${fileExt}`;
@@ -93,11 +95,11 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
           avatar_url: publicUrl,
         })
       );
-      onSuccess("Photo de profil mise à jour !");
+      onSuccess?.("Photo de profil mise à jour !");
       setAvatarFile(null);
       setAvatarPreview(null);
     } catch (err: any) {
-      onError(err.message || "Erreur lors de l'upload");
+      onError?.(err.message || "Erreur lors de l'upload");
     } finally {
       setAvatarUploading(false);
     }
@@ -147,36 +149,40 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
               </div>
             )}
           </div>
-          <button
-            onClick={() => avatarInputRef.current?.click()}
-            style={{
-              position: "absolute",
-              bottom: 4,
-              right: 4,
-              width: 36,
-              height: 36,
-              borderRadius: "50%",
-              background: "var(--sp-green)",
-              border: "3px solid var(--bg-base)",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transition: "transform 0.1s",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
-            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-            title="Changer la photo"
-          >
-            <Camera style={{ width: 16, height: 16, color: "var(--bg-sidebar)" }} />
-          </button>
-          <input
-            ref={avatarInputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleAvatarFileChange}
-            style={{ display: "none" }}
-          />
+          {!readOnly && (
+            <>
+              <button
+                onClick={() => avatarInputRef.current?.click()}
+                style={{
+                  position: "absolute",
+                  bottom: 4,
+                  right: 4,
+                  width: 36,
+                  height: 36,
+                  borderRadius: "50%",
+                  background: "var(--sp-green)",
+                  border: "3px solid var(--bg-base)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transition: "transform 0.1s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
+                onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                title="Changer la photo"
+              >
+                <Camera style={{ width: 16, height: 16, color: "var(--bg-sidebar)" }} />
+              </button>
+              <input
+                ref={avatarInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarFileChange}
+                style={{ display: "none" }}
+              />
+            </>
+          )}
         </div>
 
         <div style={{ flex: 1 }}>
@@ -206,8 +212,12 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
                 <Shield style={{ width: 11, height: 11 }} /> Admin
               </Pill>
             )}
-            <span>•</span>
-            <span style={{ fontSize: 13 }}>{session?.user?.email || ""}</span>
+            {!readOnly && session?.user?.email && (
+              <>
+                <span>•</span>
+                <span style={{ fontSize: 13 }}>{session.user.email}</span>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -216,7 +226,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
       <div style={{ background: "var(--bg-surface)", borderRadius: 8, padding: 20 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
           <h3 style={{ fontSize: 14, fontWeight: 800, color: "var(--text-primary)" }}>Réseaux sociaux</h3>
-          {!editingSocial ? (
+          {readOnly ? null : !editingSocial ? (
             <button className="sp-btn-outline" style={{ padding: "4px 14px", fontSize: 12 }} onClick={() => setEditingSocial(true)}>
               Modifier
             </button>

@@ -22,11 +22,12 @@ import { ContestsPage } from "./pages/ContestsPage";
 import { ContestDetailPage } from "./pages/ContestDetailPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { UserProfilePage } from "./pages/UserProfilePage";
 import { LandingPage } from "./pages/LandingPage";
 import { useAudio } from "./hooks/useAudio";
 import { useMyCovers } from "./hooks/useMyCovers";
 
-type View = "contests" | "contest-detail" | "leaderboard" | "profile";
+type View = "contests" | "contest-detail" | "leaderboard" | "profile" | "user-profile";
 
 export default function App() {
   const dispatch = useAppDispatch();
@@ -35,6 +36,7 @@ export default function App() {
 
   const [view, setView] = useState<View>("contests");
   const [selectedContestId, setSelectedContestId] = useState<string | null>(null);
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
   // Theme
   const [darkMode, setDarkMode] = useState(false);
@@ -209,6 +211,15 @@ export default function App() {
     setView("contest-detail");
   };
 
+  const openUserProfile = (userId: string) => {
+    if (profile && userId === profile.id) {
+      navigateTo("profile");
+      return;
+    }
+    setSelectedUserId(userId);
+    setView("user-profile");
+  };
+
   const openAuth = (mode: "signin" | "signup") => {
     setAuthModalMode(mode);
     setShowAuthModal(true);
@@ -273,10 +284,22 @@ export default function App() {
             onOpenAuth={() => openAuth("signin")}
             onSuccess={setSuccessMessage}
             onError={setErrorMessage}
+            onUserOpen={openUserProfile}
           />
         )}
 
-        {view === "leaderboard" && <LeaderboardPage profile={profile} />}
+        {view === "leaderboard" && (
+          <LeaderboardPage profile={profile} onUserOpen={openUserProfile} />
+        )}
+
+        {view === "user-profile" && selectedUserId && (
+          <UserProfilePage
+            userId={selectedUserId}
+            playingAudioUrl={playingAudioUrl}
+            onTogglePlay={togglePlayAudio}
+            onError={setErrorMessage}
+          />
+        )}
 
         {view === "profile" && (
           <ProfilePage

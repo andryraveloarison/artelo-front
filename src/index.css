@@ -30,6 +30,9 @@
     --input-focus-border: #D4A843;
     --pill-green-bg: rgba(212, 168, 67, 0.15);
     --pill-green-border: rgba(212, 168, 67, 0.4);
+    /* Sidebar toujours sombre — couleurs de texte constantes quel que soit le thème */
+    --sidebar-text: #E8E0D0;
+    --sidebar-text-muted: #9a9a9a;
 }
 
 /* ===== DARK MODE ===== */

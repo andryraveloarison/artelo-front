@@ -21,6 +21,7 @@ interface ContestDetailPageProps {
   onOpenAuth: () => void;
   onSuccess: (msg: string) => void;
   onError: (msg: string) => void;
+  onUserOpen: (userId: string) => void;
 }
 
 export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
@@ -31,6 +32,7 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
   onOpenAuth,
   onSuccess,
   onError,
+  onUserOpen,
 }) => {
   const dispatch = useAppDispatch();
   const { selectedContest, contests } = useAppSelector((s) => s.contest);
@@ -276,6 +278,7 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
           actionLoading={actionLoading}
           onTogglePlay={onTogglePlay}
           onVote={handleVote}
+          onUserOpen={onUserOpen}
         />
       </div>
     </div>

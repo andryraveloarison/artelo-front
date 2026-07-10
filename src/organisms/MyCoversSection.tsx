@@ -7,6 +7,7 @@ interface MyCoversProps {
   myCoversLoading: boolean;
   playingAudioUrl: string | null;
   onTogglePlay: (url: string) => void;
+  title?: string;
 }
 
 export const MyCoversSection: React.FC<MyCoversProps> = ({
@@ -14,6 +15,7 @@ export const MyCoversSection: React.FC<MyCoversProps> = ({
   myCoversLoading,
   playingAudioUrl,
   onTogglePlay,
+  title = "Mes covers",
 }) => {
   return (
     <div style={{ background: "var(--bg-surface)", borderRadius: 8, overflow: "hidden" }}>
@@ -27,7 +29,7 @@ export const MyCoversSection: React.FC<MyCoversProps> = ({
         }}
       >
         <Music style={{ width: 18, height: 18, color: "var(--sp-green)" }} />
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: "var(--text-primary)" }}>Mes covers</h3>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: "var(--text-primary)" }}>{title}</h3>
       </div>
 
       {myCoversLoading ? (

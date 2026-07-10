@@ -7,9 +7,10 @@ import type { Profile } from "../store/authSlice";
 
 interface LeaderboardPageProps {
   profile: Profile | null;
+  onUserOpen: (userId: string) => void;
 }
 
-export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile }) => {
+export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile, onUserOpen }) => {
   const { leaderboard } = useAppSelector((s) => s.contest);
 
   return (
@@ -73,6 +74,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile }) => 
             return (
               <div
                 key={u.id}
+                onClick={() => onUserOpen(u.id)}
                 style={{
                   display: "grid",
                   gridTemplateColumns: "48px 1fr 100px",
@@ -81,7 +83,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile }) => 
                   alignItems: "center",
                   background: isMe ? "rgba(123,163,160,0.1)" : "transparent",
                   transition: "background 0.15s",
-                  cursor: "default",
+                  cursor: "pointer",
                 }}
                 onMouseEnter={(e) => { if (!isMe) e.currentTarget.style.background = "var(--bg-surface)"; }}
                 onMouseLeave={(e) => { if (!isMe) e.currentTarget.style.background = "transparent"; }}

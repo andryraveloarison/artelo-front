@@ -5,7 +5,7 @@ import { Avatar } from "../atoms/Avatar";
 import type { Profile } from "../store/authSlice";
 import type { Contest } from "../store/contestSlice";
 
-type View = "contests" | "contest-detail" | "leaderboard" | "profile";
+type View = "contests" | "contest-detail" | "leaderboard" | "profile" | "user-profile";
 
 interface SidebarProps {
   view: View;
@@ -59,7 +59,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             style={{
               fontSize: 22,
               fontWeight: 900,
-              color: "var(--text-primary)",
+              color: "var(--sidebar-text)",
               letterSpacing: "-0.5px",
             }}
           >
@@ -101,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           style={{
             fontSize: 11,
             fontWeight: 700,
-            color: "var(--text-secondary)",
+            color: "var(--sidebar-text-muted)",
             textTransform: "uppercase",
             letterSpacing: "1px",
             marginBottom: 12,
@@ -110,7 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           Bibliothèque
         </p>
         {contests.filter((c) => c.status === "active").length === 0 ? (
-          <p style={{ fontSize: 13, color: "var(--text-muted)" }}>Aucun concours actif</p>
+          <p style={{ fontSize: 13, color: "var(--sidebar-text-muted)" }}>Aucun concours actif</p>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {contests
@@ -150,7 +150,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       style={{
                         fontSize: 13,
                         fontWeight: 600,
-                        color: "var(--text-primary)",
+                        color: "var(--sidebar-text)",
                         whiteSpace: "nowrap",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -158,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     >
                       {c.title}
                     </p>
-                    <p style={{ fontSize: 11, color: "var(--text-secondary)" }}>
+                    <p style={{ fontSize: 11, color: "var(--sidebar-text-muted)" }}>
                       Concours • {c.covers_count || 0} covers
                     </p>
                   </div>
@@ -191,7 +191,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               style={{
                 fontSize: 13,
                 fontWeight: 700,
-                color: "var(--text-primary)",
+                color: "var(--sidebar-text)",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -213,9 +213,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "var(--text-secondary)",
+              color: "var(--sidebar-text-muted)",
               display: "flex",
             }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--sidebar-text)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--sidebar-text-muted)")}
           >
             <LogOut style={{ width: 16, height: 16 }} />
           </button>

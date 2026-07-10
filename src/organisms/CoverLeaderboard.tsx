@@ -12,6 +12,7 @@ interface CoverLeaderboardProps {
   actionLoading: string | null;
   onTogglePlay: (url: string) => void;
   onVote: (coverId: string, score: number) => void;
+  onUserOpen: (userId: string) => void;
 }
 
 export const CoverLeaderboard: React.FC<CoverLeaderboardProps> = ({
@@ -22,6 +23,7 @@ export const CoverLeaderboard: React.FC<CoverLeaderboardProps> = ({
   actionLoading,
   onTogglePlay,
   onVote,
+  onUserOpen,
 }) => {
   const userHasSubmitted = profile
     ? covers.some((c) => c.user_id === profile.id)
@@ -90,6 +92,7 @@ export const CoverLeaderboard: React.FC<CoverLeaderboardProps> = ({
                 actionLoading={actionLoading}
                 onTogglePlay={onTogglePlay}
                 onVote={onVote}
+                onUserOpen={onUserOpen}
               />
             );
           })}

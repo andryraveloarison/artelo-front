@@ -4,7 +4,7 @@ import { Avatar } from "../atoms/Avatar";
 
 import type { Profile } from "../store/authSlice";
 
-type View = "contests" | "contest-detail" | "leaderboard" | "profile";
+type View = "contests" | "contest-detail" | "leaderboard" | "profile" | "user-profile";
 
 interface TopbarProps {
   view: View;

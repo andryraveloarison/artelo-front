@@ -13,6 +13,7 @@ interface CoverRowProps {
   actionLoading: string | null;
   onTogglePlay: (url: string) => void;
   onVote: (coverId: string, score: number) => void;
+  onUserOpen: (userId: string) => void;
 }
 
 const medalColors = ["#D4A843", "#E8E0D0", "#C4432A"];
@@ -27,6 +28,7 @@ export const CoverRow: React.FC<CoverRowProps> = ({
   actionLoading,
   onTogglePlay,
   onVote,
+  onUserOpen,
 }) => {
   const isCompleted = contestStatus === "completed";
   const gain = cover.elo_gain ?? 0;
@@ -80,6 +82,7 @@ export const CoverRow: React.FC<CoverRowProps> = ({
         <div style={{ overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span
+              onClick={() => onUserOpen(cover.user_id)}
               style={{
                 fontSize: 14,
                 fontWeight: 600,
@@ -87,7 +90,10 @@ export const CoverRow: React.FC<CoverRowProps> = ({
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
+                cursor: "pointer",
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
+              onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
             >
               {cover.username}
             </span>
