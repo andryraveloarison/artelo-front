@@ -1,1 +1,292 @@
 @import "tailwindcss";
+
+/* ===== KANTO PALETTE ===== */
+/* --kanto-dark:   #1A1A1A  (fond sombre)   */
+/* --kanto-yellow: #D4A843  (jaune moutarde) */
+/* --kanto-teal:   #7BA3A0  (bleu-gris teal) */
+/* --kanto-white:  #E8E0D0  (blanc cassé)    */
+/* --kanto-red:    #C4432A  (rouge terracotta) */
+
+/* ===== LIGHT MODE (défaut) ===== */
+:root {
+    --bg-base: #E8E0D0;
+    --bg-sidebar: #1A1A1A;
+    --bg-surface: #d4cec4;
+    --bg-elevated: #c5bfb5;
+    --bg-hover: #b8b2a8;
+    --border-color: #a8a29a;
+    --text-primary: #1A1A1A;
+    --text-secondary: #3d3a36;
+    --text-muted: #7a7570;
+    --sp-green: #D4A843;
+    --sp-green-hover: #b8912e;
+    --sp-warning: #D4A843;
+    --sp-error: #C4432A;
+    --shadow: rgba(26, 26, 26, 0.15);
+    --topbar-bg: rgba(232, 224, 208, 0.92);
+    --modal-bg: #E8E0D0;
+    --modal-overlay: rgba(26, 26, 26, 0.6);
+    --input-bg: #c5bfb5;
+    --input-focus-border: #D4A843;
+    --pill-green-bg: rgba(212, 168, 67, 0.15);
+    --pill-green-border: rgba(212, 168, 67, 0.4);
+}
+
+/* ===== DARK MODE ===== */
+[data-theme="dark"] {
+    --bg-base: #1A1A1A;
+    --bg-sidebar: #0d0d0d;
+    --bg-surface: #232323;
+    --bg-elevated: #2e2e2e;
+    --bg-hover: #383838;
+    --border-color: #3a3a3a;
+    --text-primary: #E8E0D0;
+    --text-secondary: #7BA3A0;
+    --text-muted: #4a4a4a;
+    --sp-green: #D4A843;
+    --sp-green-hover: #e0b84e;
+    --sp-warning: #D4A843;
+    --sp-error: #C4432A;
+    --shadow: rgba(0, 0, 0, 0.6);
+    --topbar-bg: rgba(26, 26, 26, 0.95);
+    --modal-bg: #2e2e2e;
+    --modal-overlay: rgba(0, 0, 0, 0.75);
+    --input-bg: #383838;
+    --input-focus-border: #D4A843;
+    --pill-green-bg: rgba(212, 168, 67, 0.15);
+    --pill-green-border: rgba(212, 168, 67, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: "CircularSp", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition:
+        background 0.25s,
+        color 0.25s;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+audio {
+    width: 100%;
+    accent-color: var(--sp-green);
+}
+
+/* Card */
+.sp-card {
+    background: var(--bg-surface);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    position: relative;
+}
+.sp-card:hover {
+    background: var(--bg-elevated);
+}
+
+/* Green button */
+.sp-btn-green {
+    background: var(--sp-green);
+    color: #000;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 500px;
+    padding: 8px 32px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition:
+        background 0.15s,
+        transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.sp-btn-green:hover {
+    background: var(--sp-green-hover);
+    transform: scale(1.02);
+}
+.sp-btn-green:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Outline button */
+.sp-btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 500px;
+    padding: 7px 24px;
+    border: 1px solid var(--text-muted);
+    cursor: pointer;
+    transition:
+        border-color 0.15s,
+        transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.sp-btn-outline:hover {
+    border-color: var(--text-primary);
+    transform: scale(1.01);
+}
+
+/* Nav link */
+.sp-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #9a9a9a;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+.sp-nav-link:hover {
+    color: #E8E0D0;
+}
+.sp-nav-link.active {
+    color: #7BA3A0;
+}
+
+/* Pill */
+.sp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 500px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Input */
+.sp-input {
+    background: var(--input-bg);
+    border: 1.5px solid transparent;
+    border-radius: 4px;
+    color: var(--text-primary);
+    padding: 10px 14px;
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    transition:
+        border-color 0.15s,
+        background 0.2s;
+}
+.sp-input:focus {
+    border-color: var(--input-focus-border);
+}
+.sp-input::placeholder {
+    color: var(--text-muted);
+}
+select.sp-input option {
+    background: var(--bg-elevated);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition:
+        background 0.15s,
+        color 0.15s;
+    flex-shrink: 0;
+}
+.theme-toggle:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* Table */
+.sp-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.sp-table thead th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+.sp-table tbody tr {
+    transition: background 0.15s;
+}
+.sp-table tbody tr:hover {
+    background: var(--bg-elevated);
+}
+.sp-table tbody td {
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fade-in {
+    animation: fadeIn 0.25s ease forwards;
+}
+
+/* Spin */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.animate-spin {
+    animation: spin 1s linear infinite;
+}

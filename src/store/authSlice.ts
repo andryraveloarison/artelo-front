@@ -7,6 +7,9 @@ export interface Profile {
   elo: number;
   role: 'user' | 'admin';
   avatar_url: string | null;
+  tiktok?: string | null;
+  facebook?: string | null;
+  instagram?: string | null;
 }
 
 interface AuthState {

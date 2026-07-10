@@ -7,11 +7,15 @@ export interface Contest {
   description: string;
   reference_audio_url: string;
   duration_seconds: number;
-  status: 'active' | 'completed';
+  status: 'active' | 'voting' | 'completed';
   end_at: string;
   created_at: string;
   created_by: string;
   covers_count?: number;
+  cover_image_url?: string | null;
+  cover_color?: string | null;
+  voting_duration_seconds?: number;
+  voting_end_at?: string | null;
 }
 
 export interface Cover {
@@ -24,6 +28,7 @@ export interface Cover {
   avatar_url: string | null;
   average_score: number;
   vote_count: number;
+  elo_gain?: number;
 }
 
 export interface ContestDetail extends Contest {
@@ -36,6 +41,7 @@ export interface LeaderboardUser {
   elo: number;
   avatar_url: string | null;
   role: string;
+  covers_count?: number;
 }
 
 interface ContestState {
