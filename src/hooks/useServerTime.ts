@@ -9,10 +9,12 @@ export function useServerTimeOffset(): number {
   useEffect(() => {
     if (cachedOffset !== null) return;
     const localBefore = Date.now();
-    fetch(`${API_URL}/time`)
-      .then((r) => r.json())
-      .then(({ serverTime }: { serverTime: number }) => {
+    fetch(`${API_URL}/contests`)
+      .then((res) => {
         const localAfter = Date.now();
+        const dateHeader = res.headers.get("Date");
+        if (!dateHeader) return;
+        const serverTime = new Date(dateHeader).getTime();
         const roundTrip = localAfter - localBefore;
         cachedOffset = serverTime - (localBefore + Math.floor(roundTrip / 2));
         setOffset(cachedOffset);
