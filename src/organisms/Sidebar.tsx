@@ -41,31 +41,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         style={{ padding: "24px 24px 16px", cursor: "pointer" }}
         onClick={() => onNavigate("contests")}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: "50%",
-              background: "var(--sp-green)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Music style={{ width: 18, height: 18, color: "var(--bg-sidebar)" }} />
-          </div>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 900,
-              color: "var(--sidebar-text)",
-              letterSpacing: "-0.5px",
-            }}
-          >
-            Kanto
-          </span>
-        </div>
+        <img src="/logo3.png" alt="Kanto" style={{ height: 36, display: "block" }} />
       </div>
 
       {/* Nav */}

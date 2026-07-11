@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, Shield, Sun, Moon, Music, LogOut } from "lucide-react";
+import { ArrowLeft, Shield, Sun, Moon, LogOut } from "lucide-react";
 import { Avatar } from "../atoms/Avatar";
 
 import type { Profile } from "../store/authSlice";
@@ -56,22 +56,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               padding: 0,
             }}
           >
-            <div
-              style={{
-                width: 30,
-                height: 30,
-                borderRadius: "50%",
-                background: "var(--sp-green)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Music style={{ width: 15, height: 15, color: "var(--bg-sidebar)" }} />
-            </div>
-            <span style={{ fontSize: 19, fontWeight: 900, color: "var(--text-primary)", letterSpacing: "-0.5px" }}>
-              Kanto
-            </span>
+            <img src="/logo2.png" alt="Kanto" style={{ height: 30, display: "block" }} />
           </button>
         )}
         {(view === "contest-detail" || view === "profile") && (

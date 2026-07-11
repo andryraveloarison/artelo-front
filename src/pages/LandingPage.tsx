@@ -117,9 +117,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           onClick={() => setPage("home")}
           style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
         >
-          <span style={{ fontSize: 13, fontWeight: 900, letterSpacing: "6px", textTransform: "uppercase", color: "#1A1A1A" }}>
-            Kanto
-          </span>
+          <img src="/logo2.png" alt="Kanto" style={{ height: 36, display: "block" }} />
         </button>
 
         {!isNarrow && (
@@ -246,10 +244,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               </div>
             </div>
 
-            {/* Right — illustration */}
+            {/* Right — logo */}
             {!isMobile && (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 56px", background: "#DDD8CC", overflow: "hidden" }}>
-                <MusicLineArt />
+                <img src="/logo2.png" alt="Kanto" style={{ width: "100%", maxWidth: 420, display: "block" }} />
               </div>
             )}
           </div>

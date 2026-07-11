@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Music } from "lucide-react";
+import { X } from "lucide-react";
 
 interface AuthModalProps {
   initialMode: "signin" | "signup";
@@ -24,7 +24,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [usernameInput, setUsernameInput] = useState("");
-  const [userRole, setUserRole] = useState<"user" | "admin">("user");
+  const userRole = "user" as const;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,22 +78,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </button>
 
         <div style={{ textAlign: "center" }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: "50%",
-              background: "var(--sp-green)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              margin: "0 auto 16px",
-            }}
-          >
-            <Music style={{ width: 22, height: 22, color: "var(--bg-sidebar)" }} />
-          </div>
+          <img src="/logo2.png" alt="Kanto" style={{ height: 48, display: "block", margin: "0 auto 16px" }} />
           <h3 style={{ fontSize: 22, fontWeight: 900, color: "var(--text-primary)", marginBottom: 4 }}>
-            {authMode === "signin" ? "Se connecter à Kanto" : "Créer un compte"}
+            {authMode === "signin" ? "Se connecter" : "Créer un compte"}
           </h3>
           <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
             {authMode === "signin"
@@ -169,27 +156,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   onChange={(e) => setUsernameInput(e.target.value)}
                   required
                 />
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <label
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  Rôle
-                </label>
-                <select
-                  className="sp-input"
-                  value={userRole}
-                  onChange={(e) => setUserRole(e.target.value as "user" | "admin")}
-                >
-                  <option value="user">Artiste (Soumettre & Voter)</option>
-                  <option value="admin">Admin (Gérer les concours)</option>
-                </select>
               </div>
             </>
           )}
