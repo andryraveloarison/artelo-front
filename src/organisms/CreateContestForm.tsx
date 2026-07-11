@@ -128,6 +128,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Label>Durée des soumissions</Label>
           <select className="sp-input" value={duration} onChange={(e) => setDuration(Number(e.target.value))}>
+            <option value="60">1 min (Test rapide)</option>
             <option value="300">5 min (Test)</option>
             <option value="900">15 min (Test)</option>
             <option value="3600">1 heure</option>
@@ -140,6 +141,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Label>Délai de vote</Label>
           <select className="sp-input" value={votingDuration} onChange={(e) => setVotingDuration(Number(e.target.value))}>
+            <option value="60">1 min (Test rapide)</option>
             <option value="300">5 min</option>
             <option value="900">15 min</option>
             <option value="1800">30 min</option>
