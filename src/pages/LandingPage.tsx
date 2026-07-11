@@ -9,61 +9,6 @@ interface LandingPageProps {
 
 type Page = "home" | "concours" | "classement" | "apropos";
 
-/* ── Illustration SVG ── */
-const MusicLineArt = () => (
-  <svg viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", maxWidth: 480 }}>
-    {Array.from({ length: 9 }).map((_, i) =>
-      Array.from({ length: 8 }).map((_, j) => (
-        <circle key={`d${i}-${j}`} cx={24 + i * 58} cy={24 + j * 56} r="1.8" fill="#C0B8A8" />
-      ))
-    )}
-    <circle cx="260" cy="220" r="130" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <circle cx="260" cy="220" r="110" stroke="#1A1A1A" strokeWidth="0.7" fill="none" />
-    <circle cx="260" cy="220" r="88"  stroke="#1A1A1A" strokeWidth="0.7" fill="none" />
-    <circle cx="260" cy="220" r="66"  stroke="#1A1A1A" strokeWidth="0.7" fill="none" />
-    <circle cx="260" cy="220" r="44"  stroke="#1A1A1A" strokeWidth="1"   fill="none" />
-    <circle cx="260" cy="220" r="20"  stroke="#1A1A1A" strokeWidth="1.5" fill="#E8E0D0" />
-    <circle cx="260" cy="220" r="6"   fill="#1A1A1A" />
-    <path d="M 400 200 Q 415 220 400 240" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <path d="M 420 185 Q 445 220 420 255" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <path d="M 440 170 Q 475 220 440 270" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <path d="M 120 200 Q 105 220 120 240" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <path d="M 100 185 Q  75 220 100 255" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <circle cx="100" cy="90" r="18" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <path d="M 82 90 Q 82 60 100 60 Q 118 60 118 90" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <rect x="76"  y="88" width="10" height="16" rx="5" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <rect x="114" y="88" width="10" height="16" rx="5" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <line x1="100" y1="108" x2="100" y2="155" stroke="#1A1A1A" strokeWidth="1.5" />
-    <line x1="100" y1="120" x2="80"  y2="140" stroke="#1A1A1A" strokeWidth="1.5" />
-    <line x1="100" y1="120" x2="120" y2="135" stroke="#1A1A1A" strokeWidth="1.5" />
-    <line x1="100" y1="155" x2="85"  y2="180" stroke="#1A1A1A" strokeWidth="1.5" />
-    <line x1="100" y1="155" x2="115" y2="180" stroke="#1A1A1A" strokeWidth="1.5" />
-    <circle cx="430" cy="310" r="16" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <path d="M 430 326 L 430 370" stroke="#1A1A1A" strokeWidth="1.5" />
-    <path d="M 430 370 L 408 385 M 430 370 L 452 385" stroke="#1A1A1A" strokeWidth="1.5" />
-    <path d="M 430 342 L 410 352 L 400 370" stroke="#1A1A1A" strokeWidth="1.5" />
-    <path d="M 430 342 L 455 345" stroke="#1A1A1A" strokeWidth="1.5" />
-    <rect x="398" y="358" width="48" height="32" rx="2" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <line x1="398" y1="366" x2="446" y2="366" stroke="#1A1A1A" strokeWidth="0.8" />
-    <text x="52"  y="280" fontSize="28" fill="#1A1A1A" fontFamily="serif" opacity="0.7">♪</text>
-    <text x="460" y="130" fontSize="22" fill="#1A1A1A" fontFamily="serif" opacity="0.7">♩</text>
-    <text x="170" y="400" fontSize="18" fill="#1A1A1A" fontFamily="serif" opacity="0.5">♫</text>
-    <text x="390" y="420" fontSize="20" fill="#1A1A1A" fontFamily="serif" opacity="0.5">♬</text>
-    <rect x="30" y="340" width="55" height="55" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    {Array.from({ length: 8 }).map((_, i) => (
-      <line key={`h${i}`} x1="30" y1={345 + i * 7} x2="85" y2={345 + i * 7} stroke="#1A1A1A" strokeWidth="0.5" />
-    ))}
-    <rect x="60" y="200" width="52" height="24" rx="12" stroke="#1A1A1A" strokeWidth="1" fill="#E8E0D0" />
-    <text x="86" y="217" fontSize="10" fill="#1A1A1A" textAnchor="middle" fontWeight="bold" fontFamily="sans-serif">+30 ELO</text>
-    <rect x="388" y="58" width="52" height="24" rx="12" stroke="#1A1A1A" strokeWidth="1" fill="#E8E0D0" />
-    <text x="414" y="75" fontSize="10" fill="#1A1A1A" textAnchor="middle" fontWeight="bold" fontFamily="sans-serif">+20 ELO</text>
-    <polygon points="260,50 265,65 282,65 268,74 273,90 260,81 247,90 252,74 238,65 255,65" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <line x1="340" y1="130" x2="420" y2="60" stroke="#1A1A1A" strokeWidth="1.5" />
-    <ellipse cx="380" cy="95" rx="22" ry="36" transform="rotate(-45 380 95)" stroke="#1A1A1A" strokeWidth="1.5" fill="none" />
-    <ellipse cx="380" cy="95" rx="12" ry="24" transform="rotate(-45 380 95)" stroke="#1A1A1A" strokeWidth="0.8" fill="none" strokeDasharray="4 3" />
-  </svg>
-);
-
 /* ── Shared button styles ── */
 const btnBlack: React.CSSProperties = {
   fontSize: 11, fontWeight: 800, letterSpacing: "2.5px", textTransform: "uppercase",
