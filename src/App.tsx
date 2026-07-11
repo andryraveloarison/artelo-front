@@ -169,10 +169,12 @@ export default function App() {
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { data: { username, role } },
+          options: {
+            data: { username, role },
+            emailRedirectTo: "https://ikanto.vercel.app/",
+          },
         });
         if (error) throw error;
-        setSuccessMessage("Inscription réussie ! Confirmez votre email ou connectez-vous.");
         return true;
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });

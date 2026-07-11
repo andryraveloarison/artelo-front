@@ -389,13 +389,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               <p style={{ fontSize: isMobile ? 13 : 16, lineHeight: 1.75, color: "#555", maxWidth: 380, marginBottom: isNarrow ? 24 : 40 }}>
                 Face à l'IA qui génère des milliers de morceaux par seconde, Kanto célèbre la voix humaine imparfaite, unique, vivante. Chaque session, un thème. Chaque création, une empreinte.
               </p>
-              <div style={{ display: "flex", gap: 14 }}>
-                <button style={btnBlack} onClick={() => onOpenAuth("signup")}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#1A1A1A"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = "#1A1A1A"; e.currentTarget.style.color = "#E8E0D0"; }}>
-                  Commencer gratuitement
-                </button>
-              </div>
             </div>
 
             {/* Right — stats/manifesto */}

@@ -24,12 +24,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [usernameInput, setUsernameInput] = useState("");
+  const [emailSent, setEmailSent] = useState(false);
   const userRole = "user" as const;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const success = await onSubmit(authMode, email, password, usernameInput, userRole);
-    if (success) onClose();
+    if (success) {
+      if (authMode === "signup") {
+        setEmailSent(true);
+      } else {
+        onClose();
+      }
+    }
   };
 
   return (
@@ -77,6 +84,31 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <X style={{ width: 20, height: 20 }} />
         </button>
 
+        {emailSent ? (
+          <div style={{ textAlign: "center", padding: "16px 0" }}>
+            <div style={{ fontSize: 48, marginBottom: 16 }}>📬</div>
+            <h3 style={{ fontSize: 22, fontWeight: 900, color: "var(--text-primary)", marginBottom: 12 }}>
+              Vérifie ta boîte mail
+            </h3>
+            <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 8 }}>
+              Un email de confirmation a été envoyé à
+            </p>
+            <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 20 }}>
+              {email}
+            </p>
+            <p style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.6 }}>
+              Clique sur le lien dans l'email pour activer ton compte, puis connecte-toi.
+            </p>
+            <button
+              onClick={onClose}
+              className="sp-btn-green"
+              style={{ width: "100%", justifyContent: "center", marginTop: 24 }}
+            >
+              Fermer
+            </button>
+          </div>
+        ) : (
+        <>
         <div style={{ textAlign: "center" }}>
           <img src="/logo2.png" alt="Kanto" style={{ height: 48, display: "block", margin: "0 auto 16px" }} />
           <h3 style={{ fontSize: 22, fontWeight: 900, color: "var(--text-primary)", marginBottom: 4 }}>
@@ -217,6 +249,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </p>
           )}
         </div>
+        </>
+        )}
       </div>
     </div>
   );

@@ -73,7 +73,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile, onUse
           {leaderboard.map((u, index) => {
             const rank = index + 1;
             const isMe = profile?.id === u.id;
-            const medalColors: Record<number, string> = { 1: "#D4A843", 2: "#E8E0D0", 3: "#C4432A" };
+            const medalColors: Record<number, string> = { 1: "#D4A843", 2: "#9B9B9B", 3: "#C4432A" };
 
             return (
               <div
@@ -108,16 +108,18 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile, onUse
                 {/* Artist info */}
                 <div style={{ display: "flex", alignItems: "center", gap: 14, overflow: "hidden" }}>
                   <Avatar size={40} src={u.avatar_url} name={u.username} />
-                  <div>
-                    <p style={{
-                      fontSize: 15, fontWeight: 700,
-                      color: rank <= 3 ? medalColors[rank] : "var(--text-primary)",
-                      whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
-                      display: "flex", alignItems: "center", gap: 8,
-                    }}>
-                      {u.username}
+                  <div style={{ overflow: "hidden" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <p style={{
+                        fontSize: 15, fontWeight: 700,
+                        color: rank <= 3 ? medalColors[rank] : "var(--text-primary)",
+                        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+                        margin: 0,
+                      }}>
+                        {u.username}
+                      </p>
                       {isMe && <Pill variant="green">Vous</Pill>}
-                    </p>
+                    </div>
                     <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
                       {u.covers_count ?? 0} cover{(u.covers_count ?? 0) !== 1 ? "s" : ""}
                     </p>

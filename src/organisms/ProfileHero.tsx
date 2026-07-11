@@ -213,7 +213,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginBottom: 24,
+              marginBottom: avatarFile ? 12 : 24,
             }}
           >
             <div
@@ -231,6 +231,45 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
               {!readOnly && cameraButton}
             </div>
           </div>
+
+          {/* Upload controls — juste sous la photo sur mobile */}
+          {avatarFile && (
+            <div
+              style={{
+                width: "100%",
+                background: "var(--bg-surface)",
+                borderRadius: 8,
+                padding: "14px 16px",
+                marginBottom: 20,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
+              <p style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>
+                Nouvelle photo sélectionnée
+              </p>
+              <p style={{ fontSize: 12, color: "var(--text-secondary)", wordBreak: "break-all" }}>{avatarFile.name}</p>
+              <div style={{ display: "flex", gap: 8, width: "100%" }}>
+                <button
+                  className="sp-btn-outline"
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={() => { setAvatarFile(null); setAvatarPreview(null); }}
+                >
+                  Annuler
+                </button>
+                <button
+                  className="sp-btn-green"
+                  style={{ flex: 1, justifyContent: "center" }}
+                  onClick={handleAvatarUpload}
+                  disabled={avatarUploading}
+                >
+                  {avatarUploading ? "Upload..." : "Enregistrer"}
+                </button>
+              </div>
+            </div>
+          )}
 
           <h1
             style={{
@@ -368,28 +407,28 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
             )}
             {profile.tiktok && (
               <a href={`https://tiktok.com/${profile.tiktok}`} target="_blank" rel="noopener noreferrer"
-                style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textDecoration: "none", background: "var(--bg-elevated)", borderRadius: 500, padding: "6px 14px" }}>
-                <TikTokIcon /> {profile.tiktok}
+                style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textDecoration: "none", background: "var(--bg-elevated)", borderRadius: 500, padding: "6px 14px", maxWidth: "100%", overflow: "hidden" }}>
+                <TikTokIcon /><span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{profile.tiktok}</span>
               </a>
             )}
             {profile.instagram && (
               <a href={`https://instagram.com/${profile.instagram.replace("@","")}`} target="_blank" rel="noopener noreferrer"
-                style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textDecoration: "none", background: "var(--bg-elevated)", borderRadius: 500, padding: "6px 14px" }}>
-                📸 {profile.instagram}
+                style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textDecoration: "none", background: "var(--bg-elevated)", borderRadius: 500, padding: "6px 14px", maxWidth: "100%", overflow: "hidden" }}>
+                📸<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{profile.instagram}</span>
               </a>
             )}
             {profile.facebook && (
               <a href={profile.facebook.startsWith("http") ? profile.facebook : `https://facebook.com/${profile.facebook}`} target="_blank" rel="noopener noreferrer"
-                style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textDecoration: "none", background: "var(--bg-elevated)", borderRadius: 500, padding: "6px 14px" }}>
-                📘 {profile.facebook}
+                style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--text-primary)", textDecoration: "none", background: "var(--bg-elevated)", borderRadius: 500, padding: "6px 14px", maxWidth: "100%", overflow: "hidden" }}>
+                📘<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{profile.facebook}</span>
               </a>
             )}
           </div>
         )}
       </div>
 
-      {/* Avatar upload controls */}
-      {avatarFile && (
+      {/* Avatar upload controls — desktop uniquement (mobile géré dans le hero) */}
+      {avatarFile && !isMobile && (
         <div
           style={{
             background: "var(--bg-surface)",
@@ -407,13 +446,10 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
             </p>
             <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>{avatarFile.name}</p>
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
             <button
               className="sp-btn-outline"
-              onClick={() => {
-                setAvatarFile(null);
-                setAvatarPreview(null);
-              }}
+              onClick={() => { setAvatarFile(null); setAvatarPreview(null); }}
             >
               Annuler
             </button>
