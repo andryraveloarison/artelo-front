@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { Upload, CheckCircle } from "lucide-react";
+import { Upload, CheckCircle, Music } from "lucide-react";
 import { supabase, API_URL } from "../lib/supabase";
 
-interface UploadCoverFormProps {
+interface UploadCreationFormProps {
   contestId: string;
   contestStatus: string;
+  referenceAudioUrl?: string;
   session: any;
   userHasSubmitted: boolean;
   onSuccess: (msg: string) => void;
@@ -13,9 +14,10 @@ interface UploadCoverFormProps {
   onOpenAuth: () => void;
 }
 
-export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
+export const UploadCoverForm: React.FC<UploadCreationFormProps> = ({
   contestId,
   contestStatus,
+  referenceAudioUrl,
   session,
   userHasSubmitted,
   onSuccess,
@@ -54,7 +56,7 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
         if (!coverFile) throw new Error("Sélectionnez un fichier audio");
         finalAudioUrl = await uploadAudioToStorage(coverFile);
       }
-      const res = await fetch(`${API_URL}/covers`, {
+      const res = await fetch(`${API_URL}/creations`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -64,7 +66,7 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.message || "Erreur de soumission");
-      onSuccess("Cover soumis avec succès !");
+      onSuccess("Création soumise avec succès !");
       setCoverFile(null);
       setCoverUrlInput("");
       onUploaded();
@@ -118,10 +120,12 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
         }}
       >
         <CheckCircle style={{ width: 32, height: 32, color: "var(--sp-green)" }} />
-        <p style={{ fontSize: 14, fontWeight: 700, color: "var(--sp-green)" }}>Cover soumis !</p>
-        <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
-          Vous pouvez maintenant voter pour les autres participants.
-        </p>
+        <p style={{ fontSize: 14, fontWeight: 700, color: "var(--sp-green)" }}>Création soumise !</p>
+        {contestStatus === "voting" && (
+          <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
+            Vous pouvez maintenant voter pour les autres créations.
+          </p>
+        )}
       </div>
     );
   }
@@ -131,7 +135,7 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
       <div style={{ background: "var(--bg-surface)", borderRadius: 8, padding: 20, textAlign: "center", color: "var(--text-secondary)", fontSize: 13 }}>
         {contestStatus === "voting"
           ? "⏳ Phase de vote en cours — soumissions closes."
-          : "Ce concours est terminé. Les soumissions sont closes."}
+          : "Cette session est terminée. Les soumissions sont closes."}
       </div>
     );
   }
@@ -158,12 +162,42 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
           gap: 8,
         }}
       >
-        <Upload style={{ width: 16, height: 16, color: "var(--sp-green)" }} /> Soumettre votre
-        cover
+        <Upload style={{ width: 16, height: 16, color: "var(--sp-green)" }} /> Soumettre ta création
       </h3>
+
+      {/* Playback de référence */}
+      {referenceAudioUrl && (
+        <div
+          style={{
+            background: "var(--bg-elevated)",
+            borderRadius: 6,
+            padding: "12px 14px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 6,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <Music style={{ width: 13, height: 13, color: "var(--sp-green)" }} />
+            <p style={{ fontSize: 11, fontWeight: 800, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+              Playback de référence
+            </p>
+          </div>
+          <audio
+            src={referenceAudioUrl}
+            controls
+            style={{ width: "100%", height: 32, accentColor: "var(--sp-green)" }}
+          />
+          <p style={{ fontSize: 11, color: "var(--text-muted)", lineHeight: 1.6 }}>
+            Utilise ce playback ou enregistre avec le tien — l'essentiel c'est ta voix et ta créativité autour du thème.
+          </p>
+        </div>
+      )}
+
       <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
-        Uploadez votre cover pour participer et voter.
+        Upload ta création (fichier MP3 ou URL).
       </p>
+
       <div style={{ display: "flex", gap: 16 }}>
         <label
           style={{
@@ -204,11 +238,12 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
           URL
         </label>
       </div>
+
       {useUrlInput ? (
         <input
           className="sp-input"
           type="url"
-          placeholder="https://example.com/cover.mp3"
+          placeholder="https://example.com/ma-creation.mp3"
           value={coverUrlInput}
           onChange={(e) => setCoverUrlInput(e.target.value)}
           required
@@ -240,13 +275,14 @@ export const UploadCoverForm: React.FC<UploadCoverFormProps> = ({
           )}
         </div>
       )}
+
       <button
         type="submit"
         className="sp-btn-green"
         disabled={uploadLoading}
         style={{ width: "100%", justifyContent: "center" }}
       >
-        {uploadLoading ? "Upload en cours..." : "Soumettre le cover"}
+        {uploadLoading ? "Upload en cours..." : "Soumettre la création"}
       </button>
     </form>
   );

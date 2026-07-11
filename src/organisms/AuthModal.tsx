@@ -98,7 +98,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
             {authMode === "signin"
               ? "Connectez-vous pour participer"
-              : "Rejoignez la plateforme de cover battles"}
+              : "Rejoignez la plateforme de sessions créatives"}
           </p>
         </div>
 

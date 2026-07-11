@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Shield, Upload } from "lucide-react";
 import { supabase, API_URL } from "../lib/supabase";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 interface CreateContestFormProps {
   session: any;
@@ -36,6 +37,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
   const [coverImagePreview, setCoverImagePreview] = useState("");
   const [coverColor, setCoverColor] = useState("#1a6b3a");
   const [loading, setLoading] = useState(false);
+  const isMobile = useIsMobile();
 
   const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -114,14 +116,14 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
       style={{ background: "var(--bg-surface)", borderRadius: 8, padding: 24, display: "flex", flexDirection: "column", gap: 16, border: "1px solid var(--border-color)" }}
     >
       <h3 style={{ fontSize: 18, fontWeight: 900, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
-        <Shield style={{ width: 16, height: 16, color: "var(--sp-green)" }} /> Nouveau Concours (Admin)
+        <Shield style={{ width: 16, height: 16, color: "var(--sp-green)" }} /> Nouvelle Session (Admin)
       </h3>
 
       {/* Titre + Durée */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr 1fr", gap: 16 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Label>Titre</Label>
-          <input className="sp-input" type="text" placeholder="ex: Bohemian Rhapsody Challenge" value={title} onChange={(e) => setTitle(e.target.value)} required />
+          <input className="sp-input" type="text" placeholder="ex: Thème : La liberté" value={title} onChange={(e) => setTitle(e.target.value)} required />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Label>Durée des soumissions</Label>
@@ -151,11 +153,11 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
       {/* Description */}
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <Label>Description</Label>
-        <textarea className="sp-input" placeholder="Règles du concours..." value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} style={{ resize: "none" }} />
+        <textarea className="sp-input" placeholder="Décris le thème créatif, l'ambiance recherchée, les inspirations..." value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} style={{ resize: "none" }} />
       </div>
 
       {/* Image + Couleur */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 16, alignItems: "flex-start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr auto", gap: 16, alignItems: "flex-start" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Label>Image de couverture</Label>
           {/* Zone d'upload fichier */}
@@ -255,7 +257,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
           )}
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "20px 8px 6px", background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)" }}>
             <p style={{ fontSize: 11, fontWeight: 800, color: "#fff", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {title || "Titre du concours"}
+              {title || "Titre de la session"}
             </p>
           </div>
         </div>
@@ -264,7 +266,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
       {/* Audio */}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Label>Audio de référence</Label>
+          <Label>Playback de référence</Label>
           <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--text-secondary)", cursor: "pointer" }}>
             <input type="radio" name="ref_audio" checked={!useAudioUrl} onChange={() => setUseAudioUrl(false)} /> Fichier
           </label>
@@ -277,7 +279,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
         ) : (
           <div style={{ border: "2px dashed var(--border-color)", borderRadius: 6, padding: 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
             <Upload style={{ width: 24, height: 24, color: "var(--text-muted)" }} />
-            <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>Sélectionner un fichier audio (.mp3, .wav, .m4a)</span>
+            <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>Playback / beat de référence (.mp3, .wav, .m4a)</span>
             <input type="file" accept="audio/*" onChange={(e) => setAudioFile(e.target.files?.[0] || null)} style={{ fontSize: 12, color: "var(--text-secondary)" }} />
             {audioFile && <span style={{ fontSize: 12, color: "var(--sp-green)" }}>✓ {audioFile.name}</span>}
           </div>
@@ -287,7 +289,7 @@ export const CreateContestForm: React.FC<CreateContestFormProps> = ({
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
         <button type="button" className="sp-btn-outline" onClick={onCancel}>Annuler</button>
         <button type="submit" className="sp-btn-green" disabled={loading}>
-          {loading ? "Publication..." : "Publier le concours"}
+          {loading ? "Publication..." : "Publier la session"}
         </button>
       </div>
     </form>

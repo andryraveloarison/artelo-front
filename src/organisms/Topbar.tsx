@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, Shield, Sun, Moon } from "lucide-react";
+import { ArrowLeft, Shield, Sun, Moon, Music, LogOut } from "lucide-react";
 import { Avatar } from "../atoms/Avatar";
 
 import type { Profile } from "../store/authSlice";
@@ -10,25 +10,29 @@ interface TopbarProps {
   view: View;
   profile: Profile | null;
   darkMode: boolean;
+  isMobile?: boolean;
   onToggleDark: () => void;
   onNavigate: (v: View) => void;
   onOpenAuth: (mode: "signin" | "signup") => void;
+  onLogout?: () => void;
 }
 
 export const Topbar: React.FC<TopbarProps> = ({
   view,
   profile,
   darkMode,
+  isMobile = false,
   onToggleDark,
   onNavigate,
   onOpenAuth,
+  onLogout,
 }) => {
   return (
     <header
       style={{
         background: "var(--topbar-bg)",
         backdropFilter: "blur(10px)",
-        padding: "16px 32px",
+        padding: isMobile ? "12px 16px" : "16px 32px",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -39,6 +43,37 @@ export const Topbar: React.FC<TopbarProps> = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        {isMobile && view !== "contest-detail" && view !== "profile" && (
+          <button
+            onClick={() => onNavigate("contests")}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: 0,
+            }}
+          >
+            <div
+              style={{
+                width: 30,
+                height: 30,
+                borderRadius: "50%",
+                background: "var(--sp-green)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Music style={{ width: 15, height: 15, color: "var(--bg-sidebar)" }} />
+            </div>
+            <span style={{ fontSize: 19, fontWeight: 900, color: "var(--text-primary)", letterSpacing: "-0.5px" }}>
+              Kanto
+            </span>
+          </button>
+        )}
         {(view === "contest-detail" || view === "profile") && (
           <button
             onClick={() => onNavigate("contests")}
@@ -154,6 +189,16 @@ export const Topbar: React.FC<TopbarProps> = ({
             <Moon style={{ width: 16, height: 16 }} />
           )}
         </button>
+
+        {isMobile && profile && onLogout && (
+          <button
+            className="theme-toggle"
+            onClick={onLogout}
+            title="Se déconnecter"
+          >
+            <LogOut style={{ width: 16, height: 16 }} />
+          </button>
+        )}
       </div>
     </header>
   );

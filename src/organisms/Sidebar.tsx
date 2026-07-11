@@ -107,10 +107,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             marginBottom: 12,
           }}
         >
-          Bibliothèque
+          Sessions actives
         </p>
         {contests.filter((c) => c.status === "active").length === 0 ? (
-          <p style={{ fontSize: 13, color: "var(--sidebar-text-muted)" }}>Aucun concours actif</p>
+          <p style={{ fontSize: 13, color: "var(--sidebar-text-muted)" }}>Aucune session active</p>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {contests
@@ -159,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       {c.title}
                     </p>
                     <p style={{ fontSize: 11, color: "var(--sidebar-text-muted)" }}>
-                      Concours • {c.covers_count || 0} covers
+                      Session • {c.covers_count || 0} créations
                     </p>
                   </div>
                 </button>

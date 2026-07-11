@@ -18,6 +18,7 @@ interface ProfileHeroProps {
   onSuccess?: (msg: string) => void;
   onError?: (msg: string) => void;
   readOnly?: boolean;
+  isMobile?: boolean;
 }
 
 export const ProfileHero: React.FC<ProfileHeroProps> = ({
@@ -26,6 +27,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
   onSuccess,
   onError,
   readOnly = false,
+  isMobile = false,
 }) => {
   const dispatch = useAppDispatch();
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -105,104 +107,153 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
     }
   };
 
+  const avatarImage = (size: number, iconSize: number) => (
+    <div
+      style={{
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        overflow: "hidden",
+        background: "var(--bg-elevated)",
+        border: "4px solid var(--bg-base)",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
+      }}
+    >
+      {avatarPreview || profile.avatar_url ? (
+        <img
+          src={avatarPreview || profile.avatar_url || undefined}
+          alt={profile.username}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      ) : (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <User style={{ width: iconSize, height: iconSize, color: "var(--text-muted)" }} />
+        </div>
+      )}
+    </div>
+  );
+
+  const cameraButton = (
+    <button
+      onClick={() => avatarInputRef.current?.click()}
+      style={{
+        position: "absolute",
+        bottom: 4,
+        right: 4,
+        width: 36,
+        height: 36,
+        borderRadius: "50%",
+        background: "var(--sp-green)",
+        border: "3px solid var(--bg-base)",
+        cursor: "pointer",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        transition: "transform 0.1s",
+      }}
+      onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
+      onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+      title="Changer la photo"
+    >
+      <Camera style={{ width: 16, height: 16, color: "var(--bg-sidebar)" }} />
+    </button>
+  );
+
+  const hiddenInput = !readOnly && (
+    <input
+      ref={avatarInputRef}
+      type="file"
+      accept="image/*"
+      onChange={handleAvatarFileChange}
+      style={{ display: "none" }}
+    />
+  );
+
   return (
     <>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-end",
-          gap: 24,
-          padding: "24px 0 28px",
-          borderBottom: "1px solid var(--bg-elevated)",
-        }}
-      >
-        {/* Avatar with upload overlay */}
-        <div style={{ position: "relative", flexShrink: 0 }}>
-          <div
-            style={{
-              width: 140,
-              height: 140,
-              borderRadius: "50%",
-              overflow: "hidden",
-              background: "var(--bg-elevated)",
-              border: "4px solid var(--bg-base)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
-            }}
-          >
-            {avatarPreview || profile.avatar_url ? (
-              <img
-                src={avatarPreview || profile.avatar_url || undefined}
-                alt={profile.username}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            ) : (
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <User style={{ width: 60, height: 60, color: "var(--text-muted)" }} />
-              </div>
-            )}
-          </div>
-          {!readOnly && (
-            <>
-              <button
-                onClick={() => avatarInputRef.current?.click()}
-                style={{
-                  position: "absolute",
-                  bottom: 4,
-                  right: 4,
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                  background: "var(--sp-green)",
-                  border: "3px solid var(--bg-base)",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  transition: "transform 0.1s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
-                onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                title="Changer la photo"
-              >
-                <Camera style={{ width: 16, height: 16, color: "var(--bg-sidebar)" }} />
-              </button>
-              <input
-                ref={avatarInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleAvatarFileChange}
-                style={{ display: "none" }}
-              />
-            </>
-          )}
-        </div>
-
-        <div style={{ flex: 1 }}>
+      {isMobile ? (
+        /* --- Mobile "poster" hero : disque terracotta + portrait centré --- */
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            padding: "8px 0 24px",
+            borderBottom: "1px solid var(--bg-elevated)",
+          }}
+        >
           <p
             style={{
-              fontSize: 12,
+              fontSize: 11,
               fontWeight: 700,
               color: "var(--text-secondary)",
               textTransform: "uppercase",
-              letterSpacing: "1px",
-              marginBottom: 8,
+              letterSpacing: "4px",
+              marginBottom: 20,
             }}
           >
             Profil
           </p>
-          <h1 style={{ fontSize: 40, fontWeight: 900, color: "var(--text-primary)", marginBottom: 12 }}>
+
+          {/* Disque + avatar */}
+          <div
+            style={{
+              position: "relative",
+              width: "min(64vw, 260px)",
+              aspectRatio: "1",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: 24,
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                borderRadius: "50%",
+                background:
+                  "radial-gradient(circle at 50% 40%, var(--sp-error), color-mix(in srgb, var(--sp-error) 70%, #000))",
+                boxShadow: "0 20px 60px rgba(196, 67, 42, 0.35)",
+              }}
+            />
+            <div style={{ position: "relative" }}>
+              {avatarImage(Math.round(Math.min(window.innerWidth * 0.42, 168)), 64)}
+              {!readOnly && cameraButton}
+            </div>
+          </div>
+
+          <h1
+            style={{
+              fontSize: 34,
+              fontWeight: 900,
+              color: "var(--text-primary)",
+              letterSpacing: "6px",
+              textTransform: "uppercase",
+              marginBottom: 12,
+              lineHeight: 1.1,
+              wordBreak: "break-word",
+            }}
+          >
             {profile.username}
           </h1>
           <div
-            style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 14, color: "var(--text-secondary)" }}
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 12,
+            }}
           >
             <span style={{ color: "var(--sp-green)", fontWeight: 800, fontSize: 16 }}>
               {profile.elo} ELO
@@ -212,15 +263,72 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({
                 <Shield style={{ width: 11, height: 11 }} /> Admin
               </Pill>
             )}
-            {!readOnly && session?.user?.email && (
+          </div>
+          {!readOnly && session?.user?.email && (
+            <p style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 8 }}>
+              {session.user.email}
+            </p>
+          )}
+          {hiddenInput}
+        </div>
+      ) : (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            gap: 24,
+            padding: "24px 0 28px",
+            borderBottom: "1px solid var(--bg-elevated)",
+          }}
+        >
+          {/* Avatar with upload overlay */}
+          <div style={{ position: "relative", flexShrink: 0 }}>
+            {avatarImage(140, 60)}
+            {!readOnly && (
               <>
-                <span>•</span>
-                <span style={{ fontSize: 13 }}>{session.user.email}</span>
+                {cameraButton}
+                {hiddenInput}
               </>
             )}
           </div>
+
+          <div style={{ flex: 1 }}>
+            <p
+              style={{
+                fontSize: 12,
+                fontWeight: 700,
+                color: "var(--text-secondary)",
+                textTransform: "uppercase",
+                letterSpacing: "1px",
+                marginBottom: 8,
+              }}
+            >
+              Profil
+            </p>
+            <h1 style={{ fontSize: 40, fontWeight: 900, color: "var(--text-primary)", marginBottom: 12 }}>
+              {profile.username}
+            </h1>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 14, color: "var(--text-secondary)" }}
+            >
+              <span style={{ color: "var(--sp-green)", fontWeight: 800, fontSize: 16 }}>
+                {profile.elo} ELO
+              </span>
+              {profile.role === "admin" && (
+                <Pill variant="green">
+                  <Shield style={{ width: 11, height: 11 }} /> Admin
+                </Pill>
+              )}
+              {!readOnly && session?.user?.email && (
+                <>
+                  <span>•</span>
+                  <span style={{ fontSize: 13 }}>{session.user.email}</span>
+                </>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Social links */}
       <div style={{ background: "var(--bg-surface)", borderRadius: 8, padding: 20 }}>

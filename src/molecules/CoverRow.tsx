@@ -1,6 +1,7 @@
 import React from "react";
 import { Trophy, Play, Pause, Star } from "lucide-react";
 import { Pill } from "../atoms/Pill";
+import { useIsMobile } from "../hooks/useIsMobile";
 import type { Cover } from "../store/contestSlice";
 
 interface CoverRowProps {
@@ -32,13 +33,14 @@ export const CoverRow: React.FC<CoverRowProps> = ({
 }) => {
   const isCompleted = contestStatus === "completed";
   const gain = cover.elo_gain ?? 0;
+  const isMobile = useIsMobile();
   return (
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "40px 1fr 120px 80px",
-        gap: 16,
-        padding: "10px 16px",
+        gridTemplateColumns: isMobile ? "28px minmax(0,1fr) auto 52px" : "40px minmax(0,1fr) 120px 80px",
+        gap: isMobile ? 8 : 16,
+        padding: isMobile ? "10px 8px" : "10px 16px",
         borderRadius: 4,
         alignItems: "center",
         background: isOwnCover ? "rgba(29,185,84,0.05)" : "transparent",

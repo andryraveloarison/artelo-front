@@ -3,6 +3,7 @@ import { Trophy } from "lucide-react";
 import { Avatar } from "../atoms/Avatar";
 import { Pill } from "../atoms/Pill";
 import { useAppSelector } from "../store";
+import { useIsMobile } from "../hooks/useIsMobile";
 import type { Profile } from "../store/authSlice";
 
 interface LeaderboardPageProps {
@@ -12,6 +13,7 @@ interface LeaderboardPageProps {
 
 export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile, onUserOpen }) => {
   const { leaderboard } = useAppSelector((s) => s.contest);
+  const isMobile = useIsMobile();
 
   return (
     <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column" }}>
@@ -19,25 +21,27 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile, onUse
       {/* Hero — style Spotify album */}
       <div style={{
         display: "flex",
-        alignItems: "flex-end",
-        gap: 24,
-        padding: "32px 0 28px",
+        alignItems: "center",
+        flexDirection: isMobile ? "column" : "row",
+        textAlign: isMobile ? "center" : "left",
+        gap: isMobile ? 16 : 24,
+        padding: isMobile ? "16px 0 24px" : "32px 0 28px",
         background: "linear-gradient(to bottom, rgba(123,163,160,0.2) 0%, transparent 100%)",
         marginBottom: 8,
       }}>
         <div style={{
-          width: 180, height: 180, flexShrink: 0, borderRadius: 4,
+          width: isMobile ? 140 : 180, height: isMobile ? 140 : 180, flexShrink: 0, borderRadius: 4,
           background: "linear-gradient(135deg, #1A1A1A 0%, #7BA3A0 60%, #D4A843 100%)",
           display: "flex", alignItems: "center", justifyContent: "center",
           boxShadow: "0 16px 48px rgba(0,0,0,0.4)",
         }}>
-          <Trophy style={{ width: 80, height: 80, color: "rgba(255,255,255,0.9)" }} />
+          <Trophy style={{ width: isMobile ? 60 : 80, height: isMobile ? 60 : 80, color: "rgba(255,255,255,0.9)" }} />
         </div>
         <div>
           <p style={{ fontSize: 12, fontWeight: 700, color: "var(--text-primary)", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 8 }}>
             Classement
           </p>
-          <h1 style={{ fontSize: 56, fontWeight: 900, color: "var(--text-primary)", lineHeight: 1, marginBottom: 16, letterSpacing: "-2px" }}>
+          <h1 style={{ fontSize: isMobile ? 36 : 56, fontWeight: 900, color: "var(--text-primary)", lineHeight: 1, marginBottom: 16, letterSpacing: isMobile ? "-1px" : "-2px" }}>
             ELO Global
           </h1>
           <p style={{ fontSize: 14, color: "var(--text-secondary)" }}>

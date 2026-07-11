@@ -1,7 +1,9 @@
 import React from "react";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
+import { MobileNav } from "./MobileNav";
 import { Banner } from "../molecules/Banner";
+import { useIsMobile } from "../hooks/useIsMobile";
 import type { Profile } from "../store/authSlice";
 import type { Contest } from "../store/contestSlice";
 
@@ -48,6 +50,8 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   onRetryBackend,
   children,
 }) => {
+  const isMobile = useIsMobile();
+
   return (
     <div
       style={{
@@ -59,14 +63,16 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
     >
       <audio ref={audioRef} onEnded={onAudioEnded} className="hidden" />
 
-      <Sidebar
-        view={view}
-        profile={profile}
-        contests={contests}
-        onNavigate={onNavigate}
-        onContestOpen={onContestOpen}
-        onLogout={onLogout}
-      />
+      {!isMobile && (
+        <Sidebar
+          view={view}
+          profile={profile}
+          contests={contests}
+          onNavigate={onNavigate}
+          onContestOpen={onContestOpen}
+          onLogout={onLogout}
+        />
+      )}
 
       <div
         style={{
@@ -81,9 +87,11 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           view={view}
           profile={profile}
           darkMode={darkMode}
+          isMobile={isMobile}
           onToggleDark={onToggleDark}
           onNavigate={onNavigate}
           onOpenAuth={onOpenAuth}
+          onLogout={onLogout}
         />
 
         {backendOffline && (
@@ -96,10 +104,19 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           <Banner type="success" message={successMessage} onClose={onClearSuccess} />
         )}
 
-        <main style={{ flex: 1, overflowY: "auto", padding: "24px 32px 48px" }}>
+        <main
+          style={{
+            flex: 1,
+            overflowY: "auto",
+            overflowX: "hidden",
+            padding: isMobile ? "16px 16px 96px" : "24px 32px 48px",
+          }}
+        >
           {children}
         </main>
       </div>
+
+      {isMobile && <MobileNav view={view} profile={profile} onNavigate={onNavigate} />}
     </div>
   );
 };

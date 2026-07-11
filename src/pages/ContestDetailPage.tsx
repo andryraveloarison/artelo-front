@@ -11,6 +11,7 @@ import {
 } from "../store/contestSlice";
 import { API_URL } from "../lib/supabase";
 import { useTimers } from "../hooks/useTimers";
+import { useIsMobile } from "../hooks/useIsMobile";
 import type { Profile } from "../store/authSlice";
 
 interface ContestDetailPageProps {
@@ -37,6 +38,7 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
   const dispatch = useAppDispatch();
   const { selectedContest, contests } = useAppSelector((s) => s.contest);
   const timers = useTimers(contests);
+  const isMobile = useIsMobile();
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const refreshRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -112,11 +114,20 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
   return (
     <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 24, padding: "16px 0 24px" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: isMobile ? "center" : "flex-end",
+          flexDirection: isMobile ? "column" : "row",
+          textAlign: isMobile ? "center" : "left",
+          gap: isMobile ? 16 : 24,
+          padding: "16px 0 24px",
+        }}
+      >
         {/* Artwork : image ou couleur/dégradé */}
         <div
           style={{
-            width: 160, height: 160, borderRadius: 4, flexShrink: 0,
+            width: isMobile ? 200 : 160, height: isMobile ? 200 : 160, borderRadius: 4, flexShrink: 0,
             background: selectedContest.cover_color
               ? `linear-gradient(135deg, ${selectedContest.cover_color} 0%, ${selectedContest.cover_color}88 100%)`
               : "linear-gradient(135deg, #1a6b3a 0%, #0d3d20 100%)",
@@ -147,11 +158,11 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
               marginBottom: 8,
             }}
           >
-            Concours
+            Session
           </p>
           <h1
             style={{
-              fontSize: 42,
+              fontSize: isMobile ? 28 : 42,
               fontWeight: 900,
               color: "var(--text-primary)",
               lineHeight: 1.1,
@@ -164,7 +175,7 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
             {selectedContest.description || "Aucune description"}
           </p>
           {/* Two-phase timers */}
-          <div style={{ display: "flex", gap: 24, marginBottom: 10, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 24, marginBottom: 10, flexWrap: "wrap", justifyContent: isMobile ? "center" : "flex-start" }}>
             {/* Soumissions */}
             <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
               <span style={{ fontSize: 10, fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "1px" }}>
@@ -203,8 +214,8 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13, color: "var(--text-secondary)" }}>
-            <span>{selectedContest.covers?.length || 0} covers</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13, color: "var(--text-secondary)", justifyContent: isMobile ? "center" : "flex-start" }}>
+            <span>{selectedContest.covers?.length || 0} créations</span>
             <span>•</span>
             <span style={{
               fontWeight: 700,
@@ -250,15 +261,16 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
           )}
         </button>
         <span style={{ fontSize: 14, color: "var(--text-secondary)", fontWeight: 600 }}>
-          Écouter la piste originale
+          Écouter le playback de référence
         </span>
       </div>
 
       {/* Two-col layout */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: 24 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 2fr", gap: 24 }}>
         <UploadCoverForm
           contestId={selectedContest.id}
           contestStatus={selectedContest.status}
+          referenceAudioUrl={selectedContest.reference_audio_url}
           session={session}
           userHasSubmitted={userHasSubmitted}
           onSuccess={onSuccess}

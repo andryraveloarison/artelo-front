@@ -142,7 +142,7 @@ export const ContestCard: React.FC<ContestCardProps> = ({
         WebkitBoxOrient: "vertical", overflow: "hidden",
         marginBottom: 4,
       }}>
-        {contest.description || (isActive ? "Concours actif" : "Concours terminé")}
+        {contest.description || (isActive ? "Session active" : "Session terminée")}
       </p>
 
       {isActive && timeRemaining && (
@@ -151,7 +151,7 @@ export const ContestCard: React.FC<ContestCardProps> = ({
           display: "flex", alignItems: "center", gap: 4, marginTop: 4,
         }}>
           <Clock style={{ width: 10, height: 10 }} />
-          {timeRemaining} · {contest.covers_count || 0} covers
+          {timeRemaining} · {contest.covers_count || 0} créations
         </span>
       )}
 

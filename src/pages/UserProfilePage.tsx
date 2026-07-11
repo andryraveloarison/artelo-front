@@ -3,6 +3,7 @@ import { ProfileHero } from "../organisms/ProfileHero";
 import { MyCoversSection } from "../organisms/MyCoversSection";
 import { StatCard } from "../molecules/StatCard";
 import { useAppSelector } from "../store";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { API_URL } from "../lib/supabase";
 import type { Profile } from "../store/authSlice";
 
@@ -20,6 +21,7 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
   onError,
 }) => {
   const { leaderboard } = useAppSelector((s) => s.contest);
+  const isMobile = useIsMobile();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [covers, setCovers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -78,11 +80,11 @@ export const UserProfilePage: React.FC<UserProfilePageProps> = ({
       className="animate-fade-in"
       style={{ width: "100%", display: "flex", flexDirection: "column", gap: 28 }}
     >
-      <ProfileHero profile={profile} readOnly />
+      <ProfileHero profile={profile} readOnly isMobile={isMobile} />
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(3, 1fr)", gap: isMobile ? 12 : 16 }}>
         <StatCard label="Classement" value={rankLabel} color="var(--sp-warning)" />
-        <StatCard label="Covers soumis" value={covers.length || 0} />
+        <StatCard label="Créations" value={covers.length || 0} />
         <StatCard label="ELO Rating" value={profile.elo} color="var(--sp-green)" />
       </div>
 

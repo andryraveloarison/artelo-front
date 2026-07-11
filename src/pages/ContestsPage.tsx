@@ -97,13 +97,13 @@ export const ContestsPage: React.FC<ContestsPageProps> = ({
 
       {/* Active contests */}
       <div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20, gap: 12, flexWrap: "wrap" }}>
           <h2 style={{ fontSize: 22, fontWeight: 900, color: "var(--text-primary)" }}>
-            Concours Actifs
+            Sessions Actives
           </h2>
           {profile?.role === "admin" && (
             <button className="sp-btn-green" onClick={() => setShowCreateContest(!showCreateContest)}>
-              <Plus style={{ width: 16, height: 16 }} /> Créer un concours
+              <Plus style={{ width: 16, height: 16 }} /> Créer une session
             </button>
           )}
         </div>
@@ -133,14 +133,14 @@ export const ContestsPage: React.FC<ContestsPageProps> = ({
               style={{ width: 48, height: 48, color: "var(--text-muted)", margin: "0 auto 16px" }}
             />
             <p style={{ color: "var(--text-secondary)" }}>
-              Aucun concours pour le moment. Invitez un admin à en créer un !
+              Aucune session pour le moment. Invitez un admin à en créer une !
             </p>
           </div>
         ) : (
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
               gap: 20,
             }}
           >
@@ -165,12 +165,12 @@ export const ContestsPage: React.FC<ContestsPageProps> = ({
       {completedContests.length > 0 && (
         <div>
           <h2 style={{ fontSize: 22, fontWeight: 900, color: "var(--text-primary)", marginBottom: 20 }}>
-            Terminés
+            Sessions terminées
           </h2>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
               gap: 20,
             }}
           >

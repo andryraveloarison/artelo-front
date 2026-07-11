@@ -15,7 +15,7 @@ export const MyCoversSection: React.FC<MyCoversProps> = ({
   myCoversLoading,
   playingAudioUrl,
   onTogglePlay,
-  title = "Mes covers",
+  title = "Mes créations",
 }) => {
   return (
     <div style={{ background: "var(--bg-surface)", borderRadius: 8, overflow: "hidden" }}>
@@ -50,7 +50,7 @@ export const MyCoversSection: React.FC<MyCoversProps> = ({
         <div style={{ padding: 40, textAlign: "center" }}>
           <Music style={{ width: 32, height: 32, color: "var(--text-muted)", margin: "0 auto 10px" }} />
           <p style={{ fontSize: 14, color: "var(--text-secondary)" }}>
-            Vous n'avez encore soumis aucun cover.
+            Vous n'avez encore soumis aucune création.
           </p>
         </div>
       ) : (
@@ -70,7 +70,7 @@ export const MyCoversSection: React.FC<MyCoversProps> = ({
             }}
           >
             <span>Rang</span>
-            <span style={{ textAlign: "center" }}>Concours</span>
+            <span style={{ textAlign: "center" }}>Session</span>
             <span style={{ textAlign: "center" }}>Statut</span>
             <span style={{ textAlign: "right" }}>Écouter</span>
           </div>

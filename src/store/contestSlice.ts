@@ -18,7 +18,7 @@ export interface Contest {
   voting_end_at?: string | null;
 }
 
-export interface Cover {
+export interface Creation {
   id: string;
   user_id: string;
   audio_url: string;
@@ -31,8 +31,10 @@ export interface Cover {
   elo_gain?: number;
 }
 
+export type Cover = Creation;
+
 export interface ContestDetail extends Contest {
-  covers: Cover[];
+  covers: Creation[];
 }
 
 export interface LeaderboardUser {

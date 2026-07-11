@@ -3,6 +3,7 @@ import { ProfileHero } from "../organisms/ProfileHero";
 import { MyCoversSection } from "../organisms/MyCoversSection";
 import { StatCard } from "../molecules/StatCard";
 import { useAppSelector } from "../store";
+import { useIsMobile } from "../hooks/useIsMobile";
 import type { Profile } from "../store/authSlice";
 
 interface ProfilePageProps {
@@ -29,6 +30,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onOpenAuth,
 }) => {
   const { leaderboard } = useAppSelector((s) => s.contest);
+  const isMobile = useIsMobile();
   const rank = profile ? leaderboard.findIndex((u) => u.id === profile.id) + 1 : 0;
   const rankLabel = rank > 0 ? `#${rank}` : "—";
 
@@ -69,18 +71,19 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         session={session}
         onSuccess={onSuccess}
         onError={onError}
+        isMobile={isMobile}
       />
 
       {/* Stats cards */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 16,
+          gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(3, 1fr)",
+          gap: isMobile ? 12 : 16,
         }}
       >
         <StatCard label="Classement" value={rankLabel} color="var(--sp-warning)" />
-        <StatCard label="Covers soumis" value={myCovers.length || 0} />
+        <StatCard label="Créations" value={myCovers.length || 0} />
         <StatCard label="ELO Rating" value={profile.elo} color="var(--sp-green)" />
       </div>
 
