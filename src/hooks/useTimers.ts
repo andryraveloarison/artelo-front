@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import type { Contest } from "../store/contestSlice";
+import { useServerTimeOffset } from "./useServerTime";
 
 function formatDiff(diff: number): string {
   if (diff <= 0) return "0s";
@@ -21,10 +22,11 @@ export interface ContestTimers {
 
 export function useTimers(contests: Contest[]): Record<string, ContestTimers> {
   const [timers, setTimers] = useState<Record<string, ContestTimers>>({});
+  const serverOffset = useServerTimeOffset();
 
   useEffect(() => {
     const tick = () => {
-      const now = new Date().getTime();
+      const now = Date.now() + serverOffset;
       const result: Record<string, ContestTimers> = {};
 
       contests.forEach((contest) => {
@@ -61,7 +63,7 @@ export function useTimers(contests: Contest[]): Record<string, ContestTimers> {
     tick();
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  }, [contests]);
+  }, [contests, serverOffset]);
 
   return timers;
 }

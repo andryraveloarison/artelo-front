@@ -195,7 +195,7 @@ export const UploadCoverForm: React.FC<UploadCreationFormProps> = ({
       )}
 
       <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
-        Upload ta création (fichier MP3 ou URL).
+        Upload ta création (MP3, WAV, M4A, AAC… ou URL).
       </p>
 
       <div style={{ display: "flex", gap: 16 }}>
@@ -216,7 +216,7 @@ export const UploadCoverForm: React.FC<UploadCreationFormProps> = ({
             onChange={() => setUseUrlInput(false)}
             style={{ accentColor: "var(--sp-green)" }}
           />{" "}
-          Fichier MP3
+          Fichier audio
         </label>
         <label
           style={{
@@ -266,7 +266,7 @@ export const UploadCoverForm: React.FC<UploadCreationFormProps> = ({
           </span>
           <input
             type="file"
-            accept="audio/*"
+            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.mp4,.webm"
             onChange={(e) => setCoverFile(e.target.files?.[0] || null)}
             style={{ fontSize: 12, color: "var(--text-secondary)" }}
           />

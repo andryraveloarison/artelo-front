@@ -39,15 +39,17 @@ export default function App() {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
   // Theme
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
   // Auth modal
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"signin" | "signup">("signin");
   const [authLoading, setAuthLoadingLocal] = useState(false);
+  const [emailConfirmData, setEmailConfirmData] = useState<{ email: string } | null>(null);
 
   // Notifications
   const [errorMessage, setErrorMessage] = useState("");
@@ -175,6 +177,8 @@ export default function App() {
           },
         });
         if (error) throw error;
+        setShowAuthModal(false);
+        setEmailConfirmData({ email });
         return true;
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -238,6 +242,51 @@ export default function App() {
             onSubmit={handleAuth}
             onClose={() => setShowAuthModal(false)}
           />
+        )}
+        {emailConfirmData && (
+          <div
+            style={{
+              position: "fixed", inset: 0, zIndex: 200,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              background: "rgba(0,0,0,0.55)", backdropFilter: "blur(8px)",
+            }}
+            onClick={() => setEmailConfirmData(null)}
+          >
+            <div
+              style={{
+                background: "#E8E0D0", borderRadius: 8, maxWidth: 420, width: "90%",
+                padding: "48px 40px", textAlign: "center",
+                boxShadow: "0 24px 64px rgba(0,0,0,0.3)",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div style={{ fontSize: 56, marginBottom: 20 }}>📬</div>
+              <h2 style={{ fontSize: 24, fontWeight: 900, color: "#1A1A1A", marginBottom: 12, letterSpacing: "-0.5px" }}>
+                Vérifie ta boîte mail
+              </h2>
+              <p style={{ fontSize: 14, color: "#555", lineHeight: 1.7, marginBottom: 8 }}>
+                Un email de confirmation a été envoyé à
+              </p>
+              <p style={{ fontSize: 15, fontWeight: 800, color: "#1A1A1A", marginBottom: 20 }}>
+                {emailConfirmData.email}
+              </p>
+              <p style={{ fontSize: 13, color: "#888", lineHeight: 1.7, marginBottom: 32 }}>
+                Clique sur le lien dans l'email pour activer ton compte,<br />puis connecte-toi.
+              </p>
+              <button
+                onClick={() => setEmailConfirmData(null)}
+                style={{
+                  width: "100%", padding: "14px 0", background: "#1A1A1A", color: "#E8E0D0",
+                  border: "none", cursor: "pointer", fontSize: 11, fontWeight: 800,
+                  letterSpacing: "2.5px", textTransform: "uppercase",
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#1A1A1A"; e.currentTarget.style.border = "1.5px solid #1A1A1A"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "#1A1A1A"; e.currentTarget.style.color = "#E8E0D0"; e.currentTarget.style.border = "none"; }}
+              >
+                Compris
+              </button>
+            </div>
+          </div>
         )}
       </>
     );
