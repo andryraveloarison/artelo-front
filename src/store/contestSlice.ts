@@ -29,6 +29,7 @@ export interface Creation {
   average_score: number;
   vote_count: number;
   elo_gain?: number;
+  my_vote?: number | null;
 }
 
 export type Cover = Creation;

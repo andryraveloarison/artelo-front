@@ -62,7 +62,9 @@ export const ContestDetailPage: React.FC<ContestDetailPageProps> = ({
   const fetchContestDetail = async (id: string) => {
     dispatch(setContestLoading(true));
     try {
-      const res = await fetch(`${API_URL}/contests/${id}`);
+      const res = await fetch(`${API_URL}/contests/${id}`, {
+        headers: session ? { Authorization: `Bearer ${session.access_token}` } : {},
+      });
       if (res.ok) dispatch(setSelectedContest(await res.json()));
       else dispatch(setContestError("Erreur lors du chargement du concours"));
     } catch {

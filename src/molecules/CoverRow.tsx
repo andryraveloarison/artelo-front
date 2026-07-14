@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Trophy, Play, Pause, Star } from "lucide-react";
 import { Pill } from "../atoms/Pill";
 import { useIsMobile } from "../hooks/useIsMobile";
@@ -34,6 +34,9 @@ export const CoverRow: React.FC<CoverRowProps> = ({
   const isCompleted = contestStatus === "completed";
   const gain = cover.elo_gain ?? 0;
   const isMobile = useIsMobile();
+  const [hoverStar, setHoverStar] = useState<number | null>(null);
+  const myVote = cover.my_vote ?? 0;
+  const filledUpTo = hoverStar ?? myVote;
   return (
     <div
       style={{
@@ -118,27 +121,38 @@ export const CoverRow: React.FC<CoverRowProps> = ({
           <span style={{ fontSize: 12, color: "var(--text-secondary)" }}>({cover.vote_count})</span>
         </div>
         {canVote && (
-          <div style={{ display: "flex", gap: 2, marginLeft: 4 }}>
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                onClick={() => onVote(cover.id, star)}
-                disabled={actionLoading === `vote-${cover.id}`}
-                title={`${star} étoile(s)`}
-                style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  color: "var(--text-muted)",
-                  padding: 2,
-                  transition: "color 0.1s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--sp-warning)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-              >
-                <Star style={{ width: 14, height: 14, fill: "currentColor" }} />
-              </button>
-            ))}
+          <div
+            style={{ display: "flex", gap: 2, marginLeft: 4 }}
+            onMouseLeave={() => setHoverStar(null)}
+          >
+            {[1, 2, 3, 4, 5].map((star) => {
+              const active = star <= filledUpTo;
+              return (
+                <button
+                  key={star}
+                  onClick={() => onVote(cover.id, star)}
+                  onMouseEnter={() => setHoverStar(star)}
+                  disabled={actionLoading === `vote-${cover.id}`}
+                  title={`${star} étoile(s)`}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    color: active ? "var(--sp-warning)" : "var(--text-muted)",
+                    padding: 2,
+                    transition: "color 0.1s",
+                  }}
+                >
+                  <Star
+                    style={{
+                      width: 14,
+                      height: 14,
+                      fill: active ? "currentColor" : "none",
+                    }}
+                  />
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
